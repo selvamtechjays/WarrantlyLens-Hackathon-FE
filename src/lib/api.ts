@@ -1,7 +1,11 @@
-// Typed client for the WarrantyLens FastAPI backend (same origin in prod, Vite proxy in dev).
+// Typed client for the WarrantyLens FastAPI backend.
+// VITE_API_URL (build time) points at a separately deployed backend; empty = same origin (Vite proxy in dev).
 
+const ORIGIN = ((import.meta.env.VITE_API_URL as string | undefined) ?? '').replace(/\/+$/, '')
 export const API = '/api/v1'
-export const WS_BASE = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${API}`
+export const WS_BASE = ORIGIN
+  ? `${ORIGIN.replace(/^http/, 'ws')}${API}`
+  : `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${API}`
 
 export type Role = 'showroom' | 'mechanic' | 'manufacturer' | 'supplier'
 export interface User {
@@ -32,7 +36,7 @@ function headers(extra?: Record<string, string>): Record<string, string> {
 }
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
-  const r = await fetch(path.startsWith('/') && !path.startsWith(API) && path !== '/health' ? API + path : path, {
+  const r = await fetch(ORIGIN + (path.startsWith('/') && !path.startsWith(API) && path !== '/health' ? API + path : path), {
     ...init,
     headers: headers(init?.headers as Record<string, string>),
   })
