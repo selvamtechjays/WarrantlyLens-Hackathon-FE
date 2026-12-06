@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* WarrantyLens light design system.
+   Token names are kept from the first build (cyan = brand accent) so every screen shares one palette. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-void: #f6f7fb;      /* page background */
+  --color-abyss: #eef1f6;     /* sunken areas */
+  --color-panel: #ffffff;     /* surfaces */
+  --color-line: #e4e7ec;      /* borders */
+  --color-ink: #0f172a;       /* primary text */
+  --color-mute: #64748b;      /* secondary text */
+
+  --color-cyan: #4f46e5;      /* brand (indigo) */
+  --color-cyan-soft: #4338ca; /* brand text */
+  --color-violet: #7c3aed;
+  --color-magenta: #c026d3;
+  --color-ok: #059669;
+  --color-warn: #b45309;
+  --color-bad: #dc2626;
+  --color-navy: #0b1530;      /* voice stage */
+
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-pulse-glow: pulse-glow 2.6s ease-in-out infinite;
+
+  @keyframes pulse-glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+}
+
+:root { color-scheme: light; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 520px at 100% -8%, rgba(99, 102, 241, .11), transparent 62%),
+    radial-gradient(900px 480px at 10% -12%, rgba(14, 165, 233, .09), transparent 60%),
+    radial-gradient(800px 600px at 50% 110%, rgba(16, 185, 129, .05), transparent 60%),
+    #f2f4f9;
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::selection { background: rgba(79, 70, 229, .18); }
+
+* { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; border: 2px solid transparent; background-clip: padding-box; }
+
+@layer components {
+  /* Surfaces */
+  .glass {
+    background: #fff;
+    border: 1px solid #e3e7f0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px -12px rgba(30, 41, 99, .10);
+  }
+  .sidebar {
+    background: linear-gradient(180deg, #111936 0%, #0d1430 60%, #0a1027 100%);
+    color: #cbd5e1;
+  }
+  .glass-hot { border-color: #c7d2fe; box-shadow: 0 0 0 3px rgba(79, 70, 229, .06), 0 1px 3px rgba(16, 24, 40, .05); }
+  .hud-corners { position: relative; }
+  .stage {
+    background: radial-gradient(120% 90% at 50% 0%, #1b2a55 0%, #0b1530 55%, #070e22 100%);
+    border: 1px solid #1e2a4a;
+    color: #e2e8f0;
+  }
+
+  .label { @apply text-[11px] font-medium uppercase tracking-[.08em] text-mute; }
+  .num { font-family: var(--font-mono); font-feature-settings: "tnum"; }
+  .text-glow { }
+  .gradient-text {
+    background: linear-gradient(90deg, #4f46e5, #7c3aed);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-cyan px-3.5 py-2 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:bg-cyan-soft disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink/80 shadow-sm transition-all duration-150 hover:border-slate-300 hover:bg-slate-50 hover:text-ink disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-ok { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ok px-3.5 py-2 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-45; }
+  .btn-bad { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-3.5 py-2 text-sm font-medium text-bad shadow-sm transition-all duration-150 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-45; }
+
+  .field { @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50; }
+}
