@@ -228,8 +228,8 @@ export function useVoiceAgent() {
 
   const sendText = useCallback((text: string) => {
     if (!text.trim() || !link.current) return
-    link.current.sendText(text); appendText('mechanic', text, true); setPhase('thinking')
-  }, [appendText])
+    link.current.sendText(text); setPhase('thinking') // the server echoes the line into the transcript
+  }, [])
   /** Submit under the analysis. Live: the server marks the read-back confirmed and tells the model; replay: resumes the script. */
   const submit = useCallback(() => {
     if (link.current) { link.current.confirm(); appendText('system', 'Submit pressed on screen', true); setPhase('thinking') }
